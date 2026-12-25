@@ -1,15 +1,30 @@
 import React from "react";
-import Header from "./Header";
-import Main from "./Main";
-import Footer from "./Footer";
-import "./App.css";
+import Header from './Header.js';
+import Main from './Main.js';
+import Footer from './Footer.js';
 
-export default function App() {
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import './App.css';
+import Product from './Product.js';
+import DetailPage from './DetailPage.js';
+import rendering from "./Rendering.js";
+function App() {
   return (
-    <div>
-      <Header />
-      <Main />
-      <Footer />
-    </div>
+    <BrowserRouter>
+      {/* <div>
+        <Header /> */}
+
+        <Routes>
+          <Route path='/' element={<Product />} />
+          <Route path='/home' element={<Footer />} />
+          <Route path='/detail-page' element={<DetailPage />} />
+          <Route path='/render' element={<Rendeering/>}/>
+        </Routes>
+
+        {/* <Footer />
+      </div> */}
+    </BrowserRouter>
   );
 }
+
+export default App;

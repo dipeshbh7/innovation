@@ -1,4 +1,6 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
+
 export default function Product() {
 
     let products = [
@@ -34,42 +36,25 @@ export default function Product() {
         }
     ]
 
-    return (
-        <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(6, 1fr)",
-            gap: "10px",
-            backgroundColor: "#f5f5f5",
-            padding: "10px"
-        }}>
-
-            {products.map((item, index) => (
-                <div key={index} style={{
-                    backgroundColor: "white",
-                    padding: "10px"
-                }}>
-
-                    <img
-                        src={item.image}
-                        alt={item.name}
-                        style={{
-                            width: "100%",
-                            height: "180px",
-                            objectFit: "contain"
-                        }}
-                    />
-
-                    <h3 style={{ fontSize: "16px" }}>
-                        {item.name}
-                    </h3>
-
-                    <h3 style={{ color: "coral" }}>
-                        Rs.{item.price}
-                    </h3>
-
-                </div>
-            ))}
-
-        </div>
-    )
+     return (
+    // <div style={{height:"100px", width:"100px", border:"2px solid black"}}>
+    //     <img src={products.image} style={{heigth:"50%", width:"100%"}} alt="Beauty"></img>
+    //     <h1>{products.name}</h1>
+    //     <h1>{products.price}</h1>
+    //     <h1>{products.description}</h1>
+    // </div>
+    <div style={{display:"flex", justifyContent:"space-evenly"}}>
+        {products.map((product) => (
+            <div
+            style={{height:"400px", width:"300px", border:"2px solid black"}}
+            >
+                <img src={product.image} style={{height:"60%", width:"100%"}} />
+                <h1>{product.name}</h1>
+                <h3>{product.price}</h3>
+                <p>{product.description}</p>
+                <Link to='/detail-page' state={product} >View Detial</Link>
+            </div>
+        ))}
+    </div>
+  );
 }
