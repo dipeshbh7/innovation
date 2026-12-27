@@ -1,3 +1,4 @@
+
 import React from 'react'
 import { Link } from 'react-router-dom'
 
@@ -36,25 +37,21 @@ export default function Product() {
         }
     ]
 
-     return (
-    // <div style={{height:"100px", width:"100px", border:"2px solid black"}}>
-    //     <img src={products.image} style={{heigth:"50%", width:"100%"}} alt="Beauty"></img>
-    //     <h1>{products.name}</h1>
-    //     <h1>{products.price}</h1>
-    //     <h1>{products.description}</h1>
-    // </div>
-    <div style={{display:"flex", justifyContent:"space-evenly"}}>
-        {products.map((product) => (
-            <div
-            style={{height:"400px", width:"300px", border:"2px solid black"}}
-            >
-                <img src={product.image} style={{height:"60%", width:"100%"}} />
-                <h1>{product.name}</h1>
-                <h3>{product.price}</h3>
-                <p>{product.description}</p>
-                <Link to='/detail-page' state={product} >View Detial</Link>
-            </div>
-        ))}
-    </div>
-  );
+    return (
+        <div style={{display:"flex", justifyContent:"space-evenly", flexWrap:"wrap"}}>
+            {products.map((product) => (
+                <div
+                    style={{height:"400px", width:"300px", border:"2px solid black"}}
+                    key={product.name}
+                >
+                    <img src={product.image} style={{height:"60%", width:"100%"}} alt={product.name} />
+                    <h1>{product.name}</h1>
+                    <h3>{product.price}</h3>
+                    <p>{product.description}</p>
+                    <Link to='/detail-page' state={product}>View Detail</Link>
+                </div>
+            ))}
+        </div>
+    );
 }
+    

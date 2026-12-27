@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 export default function Header() {
   return (
     <header>
-      <h2>My Website</h2>
+      <h2>Tauko</h2>
 
       <nav>
         <a href="/">Home</a>
