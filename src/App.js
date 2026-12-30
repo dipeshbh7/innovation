@@ -1,23 +1,24 @@
+
 import './App.css';
+import React from "react";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
 import Product from './Product.js';
-import DetailPage from './DetailPage.js';import React from "react";
+import DetailPage from './DetailPage.js';
 import Header from './Header.js';
 import Main from './Main.js';
 import Footer from './Footer.js';
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Rendering from "./Rendering.js";
 import State from "./State.js";
 import Popup from "./Popup.js";
 import Register from "./Register.js";
 import Profiler from "./Profile.js";
+import UseEffect from './UseEffect.js';
 
 function App() {
     return (
         <BrowserRouter>
-            {/* <div>
-                <Header /> */}
-
             <Routes>
                 <Route path='/' element={<Product />} />
                 <Route path='/home' element={<Footer />} />
@@ -27,13 +28,8 @@ function App() {
                 <Route path='/pop' element={<Popup />} />
                 <Route path='/register' element={<Register />} />
                 <Route path='/profile' element={<Profiler />} />
-                <Route path='/effect' element={<effect />}/>
-
-
+                <Route path='/effect' element={<UseEffect />} />
             </Routes>
-
-            {/* <Footer />
-            </div> */}
         </BrowserRouter>
     );
 }
