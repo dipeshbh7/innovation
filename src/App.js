@@ -27,6 +27,7 @@ function App() {
                 <Route path='/pop' element={<Popup />} />
                 <Route path='/register' element={<Register />} />
                 <Route path='/profile' element={<Profiler />} />
+                <Route path='/effect' element={<effect />}/>
 
 
             </Routes>
