@@ -15,6 +15,7 @@ import Popup from "./Popup.js";
 import Register from "./Register.js";
 import Profiler from "./Profile.js";
 import UseEffect from './UseEffect.js';
+import Dashboard from './Dashboard.js';
 
 function App() {
     return (
@@ -29,6 +30,7 @@ function App() {
                 <Route path='/register' element={<Register />} />
                 <Route path='/profile' element={<Profiler />} />
                 <Route path='/effect' element={<UseEffect />} />
+                <Route path='/students' element={<Dashboard />} />
             </Routes>
         </BrowserRouter>
     );
