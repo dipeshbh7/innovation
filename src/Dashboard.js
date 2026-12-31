@@ -1,65 +1,95 @@
 import React, { useState } from 'react';
+import './Dashboard.css';
 
 export default function Dashboard() {
     const [students, setStudents] = useState([
-        { id: 1, name: 'Ram', roll: '101' },
-        { id: 2, name: 'Sita', roll: '102' },
+        { id: 1, name: 'Ram', roll: '101', course: 'BSc CSIT' },
+        { id: 2, name: 'Sita', roll: '102', course: 'BCA' },
     ]);
     const [name, setName] = useState('');
     const [roll, setRoll] = useState('');
+    const [course, setCourse] = useState('');
     const [editId, setEditId] = useState(null);
     const [selected, setSelected] = useState(null);
 
-    function save() {
-        if (!name || !roll) return;
-
-        if (editId === null) {
-            setStudents([...students, { id: Date.now(), name, roll }]);
-        } else {
-            setStudents(students.map((s) => (s.id === editId ? { id: editId, name, roll } : s)));
-            setEditId(null);
-        }
+    function resetForm() {
         setName('');
         setRoll('');
+        setCourse('');
+        setEditId(null);
+    }
+
+    function save(e) {
+        e.preventDefault();
+        const student = { name: name.trim(), roll: roll.trim(), course: course.trim() };
+        if (!student.name || !student.roll || !student.course) return;
+
+        if (editId === null) {
+            setStudents([...students, { id: Date.now(), ...student }]);
+        } else {
+            setStudents(students.map((s) => (s.id === editId ? { id: editId, ...student } : s)));
+        }
+        resetForm();
     }
 
     function edit(s) {
         setEditId(s.id);
         setName(s.name);
         setRoll(s.roll);
+        setCourse(s.course);
     }
 
     function remove(id) {
         setStudents(students.filter((s) => s.id !== id));
-        if (id === editId) {
-            setEditId(null);
-            setName('');
-            setRoll('');
-        }
+        if (id === editId) resetForm();
+        if (selected?.id === id) setSelected(null);
     }
 
     return (
-        <div>
-            <h1>Students</h1>
+        <div className="dashboard">
+            <header className="header">
+                <h1>Students</h1>
+                <span className="total">Total students: {students.length}</span>
+            </header>
 
-            <input placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
-            <input placeholder="Roll" value={roll} onChange={(e) => setRoll(e.target.value)} />
-            <button onClick={save}>{editId === null ? 'Add' : 'Update'}</button>
+            <form className="form" onSubmit={save}>
+                <input placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
+                <input placeholder="Roll" value={roll} onChange={(e) => setRoll(e.target.value)} />
+                <input placeholder="Course" value={course} onChange={(e) => setCourse(e.target.value)} />
+                <button type="submit" className="primary">
+                    {editId === null ? 'Add' : 'Update'}
+                </button>
+                {editId !== null && (
+                    <button type="button" onClick={resetForm}>Cancel</button>
+                )}
+            </form>
 
-            {students.map((s) => (
-                <div key={s.id}>
-                    {s.name} - {s.roll}
-                    <button onClick={() => setSelected(s)}>View</button>
-                    <button onClick={() => edit(s)}>Edit</button>
-                    <button onClick={() => remove(s.id)}>Delete</button>
-                </div>
-            ))}
+            {students.length === 0 && <p className="empty">No students yet. Add one above.</p>}
+
+            <ul className="list">
+                {students.map((s) => (
+                    <li key={s.id}>
+                        <div>
+                            <strong>{s.name}</strong>
+                            <small>Roll {s.roll}, {s.course}</small>
+                        </div>
+                        <div className="actions">
+                            <button onClick={() => setSelected(s)}>View</button>
+                            <button onClick={() => edit(s)}>Edit</button>
+                            <button className="danger" onClick={() => remove(s.id)}>Delete</button>
+                        </div>
+                    </li>
+                ))}
+            </ul>
 
             {selected && (
-                <div style={{ position: 'fixed', top: '30%', left: '35%', background: 'white', border: '2px solid black', padding: 20 }}>
-                    <h2>{selected.name}</h2>
-                    <p>Roll: {selected.roll}</p>
-                    <button onClick={() => setSelected(null)}>Close</button>
+                <div className="overlay" onClick={() => setSelected(null)}>
+                    <div className="modal" onClick={(e) => e.stopPropagation()}>
+                        <h2>{selected.name}</h2>
+                        <p>Roll: {selected.roll}</p>
+                        <p>Course: {selected.course}</p>
+                        <button onClick={() => setSelected(null)}>Close</button>
+                    </div>
                 </div>
             )}
         </div>
